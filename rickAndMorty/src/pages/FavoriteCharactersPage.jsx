@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 export default function FavoriteCharactersPage() {
     const {charactersData,favCharactersData,setFavCharactersData} = useOutletContext()
     const[favCharactersName,setFavCharactersName] = useState(null)
+    const navigate = useNavigate()
 
     const addData = (data) => {
         favCharactersData ?

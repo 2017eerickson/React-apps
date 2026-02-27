@@ -11,13 +11,21 @@ import { useOutletContext } from 'react-router-dom';
 const CharacterPage = () => {
 
     const[nextPage, setNextPage] = useState('')
-    const[prevPage, setPrevPage] = useState('')
+    // const[prevPage, setPrevPage] = useState('')
     const navigate = useNavigate()
     const {charactersData, setCharactersData,favCharactersData,setFavCharactersData} = useOutletContext()
 
+async function fetchInitialData(){
+        let url = `https://rickandmortyapi.com/api/character`
+        let response = await axios.get(url)
+        setCharactersData(response.data.results)
+        // setNextPage(response.data.info['next'] && response.data.info["next"])
+    }
+
+
     useEffect(()=>{
        fetchInitialData()
-    },[])
+    },)
 
 
     console.log(favCharactersData)
@@ -37,18 +45,12 @@ const CharacterPage = () => {
         )))
     }
 
-    async function fetchInitialData(){
-        let url = `https://rickandmortyapi.com/api/character`
-        let response = await axios.get(url)
-        setCharactersData(response.data.results)
-        // setNextPage(response.data.info['next'] && response.data.info["next"])
-    }
 
     async function fetchPage(){
         let url = {nextPage}
         let response = await axios.get(url)
         setNextPage(response && response.data.info['next'])
-        setPrevPage(response && response.data.info["prev"])
+        // setPrevPage(response && response.data.info["prev"])
         setCharactersData(response.data.results)
     }
     
