@@ -56,8 +56,8 @@ const Homepage = () => {
     }
 
     return(
-        <div className=" min-h-screen m-10">
-            <form onSubmit={handleSubmit}>
+        <div className=" min-h-screen m-2">
+            <form className='text-center'onSubmit={handleSubmit}>
                 <input
                     className="bg-white rounded p-1"
                     type="text"

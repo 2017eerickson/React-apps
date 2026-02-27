@@ -7,65 +7,69 @@ import InputGroup from 'react-bootstrap/InputGroup';
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useOutletContext } from 'react-router-dom';
+import CharactercharactersData from "./CharacterDetails";
 
 const CharacterPage = () => {
 
     const[nextPage, setNextPage] = useState('')
-    // const[prevPage, setPrevPage] = useState('')
+    const[prevPage, setPrevPage] = useState('')
     const navigate = useNavigate()
-    const {charactersData, setCharactersData,favCharactersData,setFavCharactersData} = useOutletContext()
+    const {charactersData,setCharactersData,addData,rmData} = useOutletContext()
 
-async function fetchInitialData(){
+    async function fetchInitialData(){
         let url = `https://rickandmortyapi.com/api/character`
         let response = await axios.get(url)
         setCharactersData(response.data.results)
-        // setNextPage(response.data.info['next'] && response.data.info["next"])
+        setNextPage(response.data.info['next'] && response.data.info["next"])
+        
     }
-
-
     useEffect(()=>{
        fetchInitialData()
     },)
 
+    // useEffect(()=>{
+    //      setCharactersData()
+    // },[nextPage,prevPage])
 
-    console.log(favCharactersData)
+    async function fetchNextPage(){
+        console.log(charactersData)
 
-    const addData = (data) => {
-        favCharactersData ?
-                favCharactersData.length >= 4 ? alert("Only 4 favoritess aloud, remove one or deal with it.")
-                :
-                setFavCharactersData([...favCharactersData, data])
-            :
-            setFavCharactersData([data])
-        }
-
-    const rmData = (id) =>{
-        setFavCharactersData(favCharactersData.filter((character)=>(
-            character.id !== id
-        )))
-    }
-
-
-    async function fetchPage(){
-        let url = {nextPage}
+        let url = nextPage
         let response = await axios.get(url)
         setNextPage(response && response.data.info['next'])
-        // setPrevPage(response && response.data.info["prev"])
+        setPrevPage(response.data.info["prev"] && response.data.info["prev"])
+
         setCharactersData(response.data.results)
+        //why is setCharcterData not working when what were setting it to(response.data.results) is correct ?
+
+        console.log(response.data.results)
+        
+    }
+     async function fetchPrevPage(){
+
+        let url = prevPage
+        let response = await axios.get(url)
+        setPrevPage(response.data.info["prev"] && response.data.info["prev"])
+
+        setCharactersData(response.data.results)
+        //why is setCharcterData not working when what were setting it to(response.data.results) is correct ?
+        console.log(response.data.results)
+        // console.log(charactersData)
     }
     
     return (
-        <>  
-             <Button variant="success"
-                onClick={() => fetchPage()}>
-                Prev
-            </Button>
-        
-            <Button variant="success"
-                onClick={() => fetchPage()}>
-                Next
-            </Button>
-
+        <> 
+            <div className=" flex justify-between px-10">
+                <Button variant="primary"
+                    onClick={() => fetchPrevPage()}>
+                    Prev
+                </Button>
+            
+                <Button variant="primary"
+                    onClick={() => fetchNextPage()}>
+                    Next
+                </Button>
+            </div>
             <div id="cardHolder" className="flex flex-row max-block-fit flex-wrap">
                 {charactersData ? 
                     charactersData.map((character)=>(

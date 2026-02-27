@@ -5,42 +5,25 @@ import Card from 'react-bootstrap/Card';
 import { useNavigate } from 'react-router-dom';
 
 export default function FavoriteCharactersPage() {
-    const {charactersData,favCharactersData,setFavCharactersData} = useOutletContext()
+    const {charactersData,favCharactersData,addData,rmData} = useOutletContext()
     const[favCharactersName,setFavCharactersName] = useState(null)
     const navigate = useNavigate()
 
-    const addData = (data) => {
-        favCharactersData ?
-                favCharactersData.length >= 4 ? alert("Only 4 favoritess aloud, remove one or deal with it.")
-                :
-                setFavCharactersData([...favCharactersData, data])
-            :
-            setFavCharactersData({data})
-            console.log(favCharactersData)
-        }
-
-    const rmData = (id) =>{
-        setFavCharactersData(favCharactersData.filter((character)=>(
-            character.id !== id
-
-        )))
-    }
-    //why is favchar an array obj how to change so it renders fav on search?
+    console.log(favCharactersData)
      const handleSubmit =(e) =>{
         e.preventDefault()
-
         let favChar = (charactersData.filter((character)=>(
             favCharactersName === character.name.toLowerCase() 
-
-        )))
-        
-        addData(favChar)
+                )
+            )
+        )
+        addData(favChar[0])
         console.log(favChar)
     }
 
   return (
-    <div className=" min-h-screen m-10">
-        <form onSubmit={handleSubmit}>
+    <div className=" flex  flex-col justify-center">
+        <form className = 'text-center' onSubmit={handleSubmit}>
             <input
                 className="bg-white rounded p-1"
                 type="text"
@@ -84,8 +67,9 @@ export default function FavoriteCharactersPage() {
                     </Card.Body>
                 </Card>
             ))
-            :null
-        }
+            :
+            <h1 className='mx-auto mt-5'>No favorites choosen yet..</h1>        
+            }
         </div>
     </div>
   )

@@ -1,11 +1,30 @@
-
+import axios from "axios"
+import { useEffect, useState } from "react"
 
 export default function About() {
+  const [aboutData,setAboutData] = useState()
 
+// "https://www.tvmaze.com/shows/216/rick-and-morty"
+
+  const fetchdata = async () =>{
+    let url = "https://api.tvmaze.com/search/shows?q=rick"
+    let response = await axios.get(url)
+    setAboutData(response.data[1].show)
+  }
+  useEffect(()=>{
+    fetchdata()
+  })
+  console.log(aboutData)
   return (
-    <div id="about" className=" min-h-screen m-10" > 
-        <h1>About</h1>
-        <p>Rick and Morty is an Adult Swim animated sci-fi sitcom following the chaotic adventures of Rick Sanchez, a cynical, alcoholic, genius scientist, and his anxious teenage grandson, Morty Smith. The duo splits time between suburban family life and dangerous, surreal, interdimensional travel, often causing mayhem throughout the multiverse.</p>
+    <div>
+      <h1>About</h1>
+
+      <div id="about" className=" min-h-screen m-10 text-center" > 
+          <h1>{aboutData.name}</h1>
+          <p>Description {}</p>
+      </div>
+
     </div>
   )
+  
 }

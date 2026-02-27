@@ -12,11 +12,6 @@ function App() {
     const[charId, setCharId] = useState(null)
     const[charName, setCharName] = useState('')
     const[favCharactersData,setFavCharactersData] = useState(null)
-    
-
-     useEffect(()=>{
-            fetchInitialData(setCharactersData)
-        },[])
 
     const fetchInitialData = async (func) => {
         let url = `https://rickandmortyapi.com/api/character`
@@ -24,24 +19,49 @@ function App() {
         func(response.data.results)    
     }
 
+     useEffect(()=>{
+            fetchInitialData(setCharactersData)
+        },[])
+
+    const addData = (data) => {
+        favCharactersData ?
+                favCharactersData.length >= 4 ? alert("Only 4 favoritess aloud, remove one or deal with it.")
+                :
+                setFavCharactersData([...favCharactersData, data])
+            :
+            setFavCharactersData([data])
+            console.log(favCharactersData)
+        }
+
+    const rmData = (id) =>{
+        setFavCharactersData(favCharactersData.filter((character)=>(
+            character.id !== id
+
+        )))
+    }
+
   return (
     <>
       <div className='bg-lime-600'>
         <Header />
-        <img id= "banner" className= 'w-lg flex items-center' src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFSBVi1w1y2Kbx_d1SOA0qvFGY_S2VHhpDJznUAUFByGJmkgYlEUZ-uMs&s"></img>
+        <div className='flex justify-center '>
+         <img id= "banner" className= 'w-md rounded' src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFSBVi1w1y2Kbx_d1SOA0qvFGY_S2VHhpDJznUAUFByGJmkgYlEUZ-uMs&s"></img>
+        </div>
         <Outlet
           context={{
             charactersData, 
-          setCharactersData,
-          fetchInitialData,
-          searchChar,
-          setSearchChar,
-          charName,
-          setCharName,
-          charId,
-          setCharId,
-          favCharactersData,
-          setFavCharactersData
+            setCharactersData,
+            fetchInitialData,
+            searchChar,
+            setSearchChar,
+            charName,
+            setCharName,
+            charId,
+            setCharId,
+            favCharactersData,
+            setFavCharactersData,
+            addData,
+            rmData
           }}
         /> 
       </div>

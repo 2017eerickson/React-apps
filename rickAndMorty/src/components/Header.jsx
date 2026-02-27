@@ -9,7 +9,7 @@ const Header = () => {
         <div  className='space-x-7'>
             <Navbar  id='nav' expand="lg" >
                 <Container >
-                    <Navbar.Brand href="#home">React-Bootstrap</Navbar.Brand>
+                    <Navbar.Brand href="#home">Rick and Morty's portal</Navbar.Brand>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav">
                         <Nav >
