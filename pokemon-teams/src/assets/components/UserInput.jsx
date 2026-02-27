@@ -19,15 +19,17 @@ export default function UserInput({ addData }) {
     }
 
     return (
-        <form onSubmit={()=> handleSubmit(event)}>
-            <input 
+    <div className='p-8'>
+        <form className='space-x-7' onSubmit={()=> handleSubmit(event)}>
+            <input className='border-black border border-4 rounded bg-red-200 p-1'
                 type="text" 
                 name = "name"
-                placeholder = "enter pokemon name"
+         q         placeholder = "enter pokemon name"
                 value={pokeName}
                 onChange = {(evt) => setPokeName(evt.target.value)}
             />
-            <input type= "submit"/> 
+            <input className='border-black text-red-900 border border-4 rounded bg-cyan-500 p-1' type= "submit"/> 
         </form>
+    </div>
   )
 }

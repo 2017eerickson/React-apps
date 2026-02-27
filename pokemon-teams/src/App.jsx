@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import PokeCard from './assets/components/PokeCard';
 import UserInput from './assets/components/UserInput';
 
+
 function App() {
   const [pokeData, setPokeData] = useState([])
 
@@ -25,8 +26,8 @@ function App() {
     
 
   return (
-    <>
-      <h1>Pokemon Teams Assemble !</h1>
+    <div className= "bg-yellow-400 shadow-xl/30 md:w-auto w-xl rounded-md mx-auto rounded-4x1 border border-double border-black;" >
+      <h1 className='font-stretch-extra-expanded font-bold underline pt-9 text-shadow-lg/30'>Pokemon Teams Assemble !</h1>
       <UserInput
         addData={addData}
       />
@@ -40,9 +41,9 @@ function App() {
           ))
           }
         
-      </div>
+        </div> 
 
-    </>
+    </div>
   )
 }
 

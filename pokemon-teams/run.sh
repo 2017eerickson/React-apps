@@ -1,7 +1,7 @@
-# docker build --quiet -t my-vite-image .
+docker build --quiet -t pokemon-teams .
 docker run \
   --rm \
-  -p 5173:5173 \
+  -p 5176:5176 \
   -v $(pwd):/app \
   -v /app/node_modules \
   --name react-container \

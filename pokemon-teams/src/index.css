@@ -1,5 +1,8 @@
+@import "tailwindcss";
+
 #container{
-  background-color: lightcoral;
+  background-color: rgb(211, 14, 14);
+  border: double black 10px;
   height: 100px;
   padding: 5px;
   border-radius: 10px;
