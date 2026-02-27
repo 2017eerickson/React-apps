@@ -1,7 +1,9 @@
 
 const NotFound = () => {
     return(
-        <h1>404 page Not found</h1>
+        <div className=" min-h-screen m-10">
+            <h1>Page not found on this planet ,blame morty.. </h1>
+        </div>
     )
 }
 

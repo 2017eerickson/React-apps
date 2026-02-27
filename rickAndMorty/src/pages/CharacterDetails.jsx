@@ -19,11 +19,12 @@ export default function CharactercharactersData() {
         let response = await axios.get(url)
         setCharactersData(response.data)    
     }
+    console.log(charactersData)
     
   return (
-    <div>
+    <div id="characterDetails">
         {
-            charactersData? 
+        charactersData? 
             <Card style={{ width: '18rem' }}>
                 <Card.Img variant="top" src={charactersData.image} />
                 <Card.Body>

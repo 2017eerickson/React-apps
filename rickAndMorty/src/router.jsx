@@ -5,12 +5,15 @@ import NotFound from "./pages/NotFound.jsx"
 import About from "./pages/About.jsx"
 import {createBrowserRouter} from "react-router-dom"
 import CharacterPage from "./pages/CharacterPage.jsx"
-
+import CharacterDetails from "./pages/CharacterDetails.jsx"
+import Errorpage from "./components/Errorpage.jsx"
+import FavoriteCharactersPage from "./pages/FavoriteCharactersPage.jsx"
 
 const router = createBrowserRouter([
     {
         path:"/",
         element: <App/>,
+        errorElement: <Errorpage/>,
         children: [
             {
                 index: true,
@@ -23,6 +26,14 @@ const router = createBrowserRouter([
             {
                 path: "/character",
                 element: <CharacterPage/>
+            },
+            {
+                path: "/characterdetails/:id",
+                element: <CharacterDetails/>
+            },
+            {
+                path: "/favoriteCharactersPage",
+                element: <FavoriteCharactersPage/>
             },
             {
                 path:"*",

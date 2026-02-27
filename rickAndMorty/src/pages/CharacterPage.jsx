@@ -13,21 +13,35 @@ const CharacterPage = () => {
     const[nextPage, setNextPage] = useState('')
     const[prevPage, setPrevPage] = useState('')
     const navigate = useNavigate()
-    const {charactersData, setCharactersData} = useOutletContext()
+    const {charactersData, setCharactersData,favCharactersData,setFavCharactersData} = useOutletContext()
 
     useEffect(()=>{
-       console.log(charactersData)
-    },[charactersData])
-
-     useEffect(()=>{
        fetchInitialData()
     },[])
+
+
+    console.log(favCharactersData)
+
+    const addData = (data) => {
+        favCharactersData ?
+                favCharactersData.length >= 4 ? alert("Only 4 favoritess aloud, remove one or deal with it.")
+                :
+                setFavCharactersData([...favCharactersData, data])
+            :
+            setFavCharactersData([data])
+        }
+
+    const rmData = (id) =>{
+        setFavCharactersData(favCharactersData.filter((character)=>(
+            character.id !== id
+        )))
+    }
 
     async function fetchInitialData(){
         let url = `https://rickandmortyapi.com/api/character`
         let response = await axios.get(url)
         setCharactersData(response.data.results)
-        setNextPage(response.data.info['next'] && response.data.info["next"])
+        // setNextPage(response.data.info['next'] && response.data.info["next"])
     }
 
     async function fetchPage(){
@@ -50,34 +64,10 @@ const CharacterPage = () => {
                 Next
             </Button>
 
-            <div className="flex flex-row max-block-fit flex-wrap">
-       
-                {/* {
-                    useEffect(()=>{
-                        {charactersData? 
-                            charactersData.map((character)=>(
-                                <Card style={{ width: '18rem' }}>
-                                <Card.Img variant="top" src={character.image} />
-                                    <Card.Body>
-                                        <Card.Title>Name :{character.name}</Card.Title>
-                                        <Card.Text>
-                                            Status: {character.status}
-                                        </Card.Text>
-                                        <Button variant="primary">Origin Planet: {character.origin}</Button>
-                                        <Button variant="primary">
-                                            View Details
-                                        </Button>
-                                    </Card.Body>
-                                </Card>
-                            ))
-                            :null
-                        }
-                    },[nextPage,prevPage])
-                } */}
-
-                {charactersData? 
+            <div id="cardHolder" className="flex flex-row max-block-fit flex-wrap">
+                {charactersData ? 
                     charactersData.map((character)=>(
-                        <Card style={{ width: '50vmin' }} className=" m-2 rounded-4xl border-black">
+                        <Card id="card" style={{ width: '50vmin' }} className=" m-2 rounded-4xl border-black">
                         <Card.Img variant="top" className="p-4  bg-blue-200" src={character.image} />
                             <Card.Body className="flex jusity-center flex-col  bg-green-500">
                                 <Card.Title>Name: {character.name}</Card.Title>
@@ -88,12 +78,28 @@ const CharacterPage = () => {
                                     Origin Planet: {character.origin.name}
                                 </Card.Text>
                                 <Button 
-                                    variant="primary"
+                                    // key={character.name}
+                                    id= {character.name.replaceAll(" ", "")}
+                                    variant="info"
                                     onClick={()=>{navigate(
                                         `/characterdetails/${character.id}`
                                     )}}
                                     >
                                     View Details
+                                </Button>
+                                <Button
+                                    id='addfav'
+                                    variant="dark"
+                                    onClick={()=>{addData(character)}}
+                                >
+                                    Add to favorites
+                                </Button>
+                                <Button
+                                    id='removefav'
+                                    onClick={()=>{rmData(character.id)}}
+                                    variant="danger"
+                                >
+                                    Delete favorite
                                 </Button>
                             </Card.Body>
                         </Card>
